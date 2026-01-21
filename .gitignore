@@ -1,3 +1,5 @@
 /**/node_modules/
 /dist/
 /modules/
+*.code-workspace*
+!example.code-workspace*
