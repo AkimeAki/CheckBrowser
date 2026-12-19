@@ -11,12 +11,7 @@ export type BrowserName =
 	| null;
 
 export type RenderingType =
-	| "webkit"
-	| "chromium"
-	| "gecko"
-	| "trident"
-	| "edgehtml"
-	| null;
+	"webkit" | "chromium" | "gecko" | "trident" | "edgehtml" | null;
 
 export type OSName = "windows" | "mac" | "ios" | "android" | "linux" | null;
 

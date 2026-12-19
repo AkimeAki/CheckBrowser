@@ -29,6 +29,7 @@ const result = checkBrowser();
 ```
 
 resultの中身
+
 ```
 {
 	browser: "chrome",
