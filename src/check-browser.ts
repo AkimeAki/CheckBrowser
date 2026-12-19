@@ -59,6 +59,9 @@ const checkBrowser = () => {
 	} else if (agent.includes("edge")) {
 		data.browser = "old-edge";
 		data.renderingType = "edgehtml";
+	} else if (agent.includes("edgios")) {
+		data.browser = "edge";
+		data.renderingType = "webkit";
 	} else if (agent.includes("edg")) {
 		data.browser = "edge";
 		data.renderingType = "chromium";
@@ -92,9 +95,6 @@ const checkBrowser = () => {
 		data.renderingType = "webkit";
 	} else if (agent.includes("fxios")) {
 		data.browser = "firefox";
-		data.renderingType = "webkit";
-	} else if (agent.includes("edgios")) {
-		data.browser = "edge";
 		data.renderingType = "webkit";
 	} else if (agent.includes("chrome")) {
 		data.browser = "chrome";
