@@ -20,7 +20,7 @@ npm install @akimeaki/check-browser
 
 # 使い方
 
-このライブラリは User-Agent Client Hints を使用せず、User-Agent 文字列に基づいて判定を行います。
+このライブラリはUser-Agent Client Hintsを使用せず、User-Agent文字列に基づいて判定を行います。
 
 ```js
 import checkBrowser from "@akimeaki/check-browser";
@@ -35,17 +35,20 @@ resultの中身
 	browser: "chrome",
 	renderingType: "chromium",
 	os: "windows",
-	version: 143
+	version: 143,
+	inAppBrowser: null
 }
 ```
 
 `browser`: ブラウザ名
 
-`renderingType`: CSS のレンダリング挙動が同一かどうかを基準にした分類
+`renderingType`: CSSのレンダリング挙動が同一かどうかを基準にした分類
 
 `os`: 使用しているOS名
 
-`version`: ブラウザのメジャーバージョン
+`version`: ブラウザのバージョン
+
+`inAppBrowser`: アプリ内ブラウザを開いているアプリ名。X（iPhone、iPad、Android）では`"x"`、Android版LINEでは`"line"`を返します。User-Agentから判別できない場合は`null`を返します。
 
 # License
 

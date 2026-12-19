@@ -6,7 +6,6 @@ export type BrowserName =
 	| "old-edge"
 	| "opera"
 	| "samsung"
-	| "line"
 	| "safari"
 	| null;
 
@@ -15,11 +14,14 @@ export type RenderingType =
 
 export type OSName = "windows" | "mac" | "ios" | "android" | "linux" | null;
 
+export type InAppBrowserName = "x" | "line" | null;
+
 export interface BrowserInfo {
 	browser: BrowserName;
 	renderingType: RenderingType;
 	os: OSName;
 	version: number | null;
+	inAppBrowser: InAppBrowserName;
 }
 
 const checkBrowser = () => {
@@ -29,6 +31,7 @@ const checkBrowser = () => {
 		renderingType: null,
 		os: null,
 		version: null,
+		inAppBrowser: null,
 	};
 
 	if (agent.includes("windows")) {
@@ -83,13 +86,6 @@ const checkBrowser = () => {
 		if (match !== null) {
 			data.version = Number(match[1]);
 		}
-	} else if (agent.includes("line") && data.os === "android") {
-		data.browser = "line";
-		data.renderingType = "chromium";
-		const match = agent.match(/line\/([0-9]+\.[0-9]+)/);
-		if (match !== null) {
-			data.version = Number(match[1]);
-		}
 	} else if (agent.includes("crios")) {
 		data.browser = "chrome";
 		data.renderingType = "webkit";
@@ -118,6 +114,16 @@ const checkBrowser = () => {
 		if (match !== null) {
 			data.version = Number(match[1]);
 		}
+	}
+
+	if (
+		agent.includes("twitter for iphone") ||
+		agent.includes("twitter for ipad") ||
+		agent.includes("twitterandroid")
+	) {
+		data.inAppBrowser = "x";
+	} else if (data.os === "android" && /\bline\//.test(agent)) {
+		data.inAppBrowser = "line";
 	}
 
 	return data;
